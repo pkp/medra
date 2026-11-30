@@ -516,7 +516,8 @@ class ArticleMedraXmlFilter extends O4DOIXmlFilter
         if (count($affiliations) > 0) {
             foreach ($author->getAffiliations() as $affiliation) {
                 $affiliationNode = $doc->createElementNS($deployment->getNamespace(), 'ProfessionalAffiliation');
-                if (!empty($affiliation->getLocalizedName($locale))) {
+                $affiliationName = $affiliation->getLocalizedName($locale);
+                if (!empty($affiliationName)) {
                     $affiliationNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'Affiliation', htmlspecialchars($affiliation->getLocalizedName($locale), ENT_COMPAT, 'UTF-8')));
                 }
                 if ($affiliation->getRor()) {
@@ -524,7 +525,11 @@ class ArticleMedraXmlFilter extends O4DOIXmlFilter
                     $institutionIdentifierNode->setAttribute('type', 'ror');
                     $affiliationNode->appendChild($institutionIdentifierNode);
                 }
-                $contributorNode->appendChild($affiliationNode);
+
+                //To avoid creating node of ProfessionalAffiliation if there is no affiliation or no ROR
+                if (!empty($affiliationName) || $affiliation->getRor()) {
+                    $contributorNode->appendChild($affiliationNode);
+                }
             }
         }
 
