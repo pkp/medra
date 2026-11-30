@@ -626,7 +626,7 @@ class ArticleMedraXmlFilter extends O4DOIXmlFilter
     /**
      * Append the CitationList node with unstructured citations to the ContentItem data node.
      */
-    public function appendCitationListNodes(DOMDocument $doc, DOMElement $contentItemNode, string $pubObjectDoi, LazyCollection $parsedCitations): void
+    public function appendCitationListNodes(DOMDocument $doc, DOMElement $contentItemNode, string $pubObjectDoi, LazyCollection|array $parsedCitations): void
     {
         /** @var MedraExportDeployment $deployment */
         $deployment = $this->getDeployment();
