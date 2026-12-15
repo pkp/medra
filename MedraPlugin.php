@@ -3,8 +3,8 @@
 /**
  * @file plugins/generic/medra/MedraPlugin.php
  *
- * Copyright (c) 2014-2024 Simon Fraser University
- * Copyright (c) 2003-2024 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
  * Distributed under The MIT License. For full terms see the file LICENSE.
  *
  * @class MedraPlugin
@@ -279,6 +279,24 @@ class MedraPlugin extends GenericPlugin implements IDoiRegistrationAgency
         }
 
         return true;
+    }
+
+    /**
+     * @copydoc \PKP\plugins\Plugin::getEncryptedSettingFields()
+     */
+    public function getEncryptedSettingFields(): array
+    {
+        return [
+            'password',
+        ];
+    }
+
+    /**
+     * @copydoc \PKP\plugins\Plugin::getInstallMigration()
+     */
+    public function getInstallMigration(): MedraEncryptPasswordMigration
+    {
+        return new MedraEncryptPasswordMigration();
     }
 
     /**

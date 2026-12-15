@@ -3,8 +3,8 @@
 /**
  * @file plugins/generic/medra/classes/MedraSetting.php
  *
- * Copyright (c) 2014-2025 Simon Fraser University
- * Copyright (c) 2003-2025 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class MedraSettings
@@ -155,7 +155,6 @@ class MedraSettings extends RegistrationAgencySettings
             ]),
             new FieldText('password', [
                 'label' => __('plugins.importexport.common.settings.form.password'),
-                'description' => __('plugins.importexport.common.settings.form.password.description'),
                 'inputType' => 'password',
                 'value' => $this->agencyPlugin->getSetting($context->getId(), 'password'),
             ]),
