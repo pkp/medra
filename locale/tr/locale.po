@@ -72,6 +72,7 @@ msgstr ""
 "{$scriptName} {$pluginName} register [journal_path] {issues|articles|galleys} objectId1 [objectId2] ...\n"
 ""
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "DOI'leri mEDRA ile kaydetmek istiyorsanız, lütfen kullanıcı adı ve şifre "

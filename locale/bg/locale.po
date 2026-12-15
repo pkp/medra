@@ -133,6 +133,7 @@ msgstr ""
 msgid "plugins.importexport.medra.settings.form.description"
 msgstr "Моля, конфигурирайте mEDRA добавката (плъгин) за експортиране:"
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "Ако искате да регистрирате DOI с mEDRA, моля, следвайте указанията на <a "

@@ -57,6 +57,7 @@ msgstr "Foydalanuvchi nomi"
 msgid "plugins.importexport.medra.settings.form.description"
 msgstr "mEDRA eksport plaginini sozlang:"
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "\n"

@@ -28,6 +28,7 @@ msgstr ""
 "ექსპორტის გამოცემა, სტატიები და გაზქათა მეტამონაცემები Onix– ში DOI (O4DOI) "
 "ფორმატისთვის და DOI– ების რეგისტრაცია mEDRA– ს სარეგისტრაციო სააგენტოში."
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "\n"

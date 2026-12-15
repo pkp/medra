@@ -101,6 +101,7 @@ msgstr "Yhteyshenkilö, joka vastaa mEDRA:n teknisiin kysymyksiin:"
 msgid "plugins.importexport.medra.settings.form.registrantNameRequired"
 msgstr "Anna instituution nimi, joka on rekisteröity mEDRAssa."
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "Jos haluat rekisteröidä DOIt mEDRA:ssa, seuraa ohjeita <a href=\"https://www."

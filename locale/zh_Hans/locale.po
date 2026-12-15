@@ -20,6 +20,7 @@ msgstr "mEDRA 导出/注册插件"
 msgid "plugins.importexport.medra.description"
 msgstr "导出期次，文章和样稿元数据在Onix DOI (O4DOI)格式，并且在mEDRA 注册机构注册DOI。"
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "\n"

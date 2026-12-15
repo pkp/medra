@@ -17,6 +17,7 @@ msgstr "mEDRA Export/Registration dodatak"
 msgid "plugins.importexport.medra.description"
 msgstr "Izvezite metapodatke jedinice, članka ili prikaza u Onix za DOI (O4DOI) format i registrujte DOI-e u mEDRA agenciji."
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "Ako želite da registrujete DOI-e u mEDRA, pratite uputstva na\n"

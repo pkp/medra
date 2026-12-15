@@ -122,6 +122,7 @@ msgstr "Nome de usuario/a"
 msgid "plugins.importexport.medra.settings.form.description"
 msgstr "Configure o complemento de exportación de mEDRA:"
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "\n"

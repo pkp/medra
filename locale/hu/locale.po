@@ -20,6 +20,7 @@ msgstr "mEDRA Export/Regisztrációs Plugin"
 msgid "plugins.importexport.medra.description"
 msgstr "Folyóiratszám, cikk, preprint metaadat export Onix for DOI (O4DOI) formátumban és a DOI-k regisztrációja a mEDRA regisztrációs ügynökséggel."
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "\n"

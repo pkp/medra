@@ -23,6 +23,7 @@ msgstr ""
 "Esporta metadati di fascicoli, articoli e file principali in formato Onix "
 "for DOI (O4DOI) e registra DOI su mEDRA."
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "Se si desidera registrare i DOI con mEDRA, seguire le indicazioni riportate "

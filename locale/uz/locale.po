@@ -63,6 +63,7 @@ msgstr ""
 "eksport qiling va DOIʼlarni mEDRA roʻyxatga olish agentligida roʻyxatdan "
 "oʻtkazing."
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "Agar siz DOI’larni mEDRA’da ro‘yxatdan o‘tkazmoqchi bo‘lsangiz, olish uchun "

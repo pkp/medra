@@ -22,6 +22,7 @@ msgstr "إضافة التصدير/التسجيل mEDRA"
 msgid "plugins.importexport.medra.description"
 msgstr "تصدير البيانات الوصفية للعدد، المقالة، واللوح الطباعي في Onix من أجل تلبية صيغة DOI النسخة (O4DOI) مع تسجيل DOI في وكالة التسجيل mEDRA."
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "إذا أردت تسجيل DOI مع mEDRA، لطفاً، اتبع التعليمات في <a href=\""

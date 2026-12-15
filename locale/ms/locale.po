@@ -127,6 +127,7 @@ msgstr "Nama pengguna"
 msgid "plugins.importexport.medra.settings.form.description"
 msgstr "Sila konfigurasikan plugin eksport mEDRA:"
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "Jika anda ingin mendaftar DOI dengan mEDRA, sila ikut arahan pada <a href="
