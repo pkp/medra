@@ -516,15 +516,18 @@ class ArticleMedraXmlFilter extends O4DOIXmlFilter
         if (count($affiliations) > 0) {
             foreach ($author->getAffiliations() as $affiliation) {
                 $affiliationNode = $doc->createElementNS($deployment->getNamespace(), 'ProfessionalAffiliation');
-                if (!empty($affiliation->getLocalizedName($locale))) {
-                    $affiliationNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'Affiliation', htmlspecialchars($affiliation->getLocalizedName($locale), ENT_COMPAT, 'UTF-8')));
+                $affiliationName = $affiliation->getLocalizedName($locale);
+                if (!empty($affiliationName)) {
+                    $affiliationNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'Affiliation', htmlspecialchars($affiliationName, ENT_COMPAT, 'UTF-8')));
                 }
                 if ($affiliation->getRor()) {
                     $institutionIdentifierNode = $doc->createElementNS($deployment->getNamespace(), 'InstitutionIdentifier', htmlspecialchars($affiliation->getRor(), ENT_COMPAT, 'UTF-8'));
                     $institutionIdentifierNode->setAttribute('type', 'ror');
                     $affiliationNode->appendChild($institutionIdentifierNode);
                 }
-                $contributorNode->appendChild($affiliationNode);
+                if (!empty($affiliationName) || $affiliation->getRor()) {
+                    $contributorNode->appendChild($affiliationNode);
+                }
             }
         }
 
