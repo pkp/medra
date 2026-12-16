@@ -17,14 +17,14 @@
             symbolic="issue=>medra-xml"
             displayName="plugins.importexport.medra.displayName"
             description="plugins.importexport.medra.description"
-            inputType="class::classes.issue.Issue[]"
+            inputType="class::APP\issue\Issue[]"
             outputType="xml::schema(http://www.medra.org/schema/onix/DOIMetadata/2.0/ONIX_DOIMetadata_2.0.xsd)" />
         <!-- mEDRA XML article output -->
         <filterGroup
             symbolic="article=>medra-xml"
             displayName="plugins.importexport.medra.displayName"
             description="plugins.importexport.medra.description"
-            inputType="class::classes.submission.Submission[]"
+            inputType="class::APP\submission\Submission[]"
             outputType="xml::schema(http://www.medra.org/schema/onix/DOIMetadata/2.0/ONIX_DOIMetadata_2.0.xsd)" />
     </filterGroups>
     <filters>
