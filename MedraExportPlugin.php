@@ -232,6 +232,10 @@ class MedraExportPlugin extends DOIPubIdExportPlugin
         // Get credentials.
         $username = $this->getSetting($context->getId(), 'username');
         $password = $this->getSetting($context->getId(), 'password');
+        if (empty($username) || empty($password)) {
+            $this->updateDepositStatus($objects, Doi::STATUS_ERROR, __('plugins.generic.medra.deposit.missingCredentials'));
+            return [['plugins.generic.medra.deposit.missingCredentials']];
+        }
         // Retrieve the XML.
         $xml = file_get_contents($filename);
 

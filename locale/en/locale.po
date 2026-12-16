@@ -24,6 +24,9 @@ msgstr "Handles depositing and exporting mEDRA metadata."
 msgid "plugins.generic.medra.registrationAgency.name"
 msgstr "mEDRA"
 
+msgid "plugins.generic.medra.deposit.missingCredentials"
+msgstr "The DOI was not deposited, because the mEDRA username or password is missing. Please check the mEDRA settings."
+
 msgid "plugins.generic.medra.deposit.unsuccessful"
 msgstr "Registration was not successful! Please check your configuration and try again."
 
