@@ -107,6 +107,7 @@ msgstr "Brukernavn"
 msgid "plugins.importexport.medra.settings.form.description"
 msgstr "Konfigurer mEDRAs programtillegg for eksport:"
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "\n"

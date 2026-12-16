@@ -99,6 +99,7 @@ msgstr "ناوی بەکارهێنەر"
 msgid "plugins.importexport.medra.settings.form.description"
 msgstr "تکایە گرێدانی mEDRA زیاد بکە:"
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "\n"

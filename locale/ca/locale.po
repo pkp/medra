@@ -111,6 +111,7 @@ msgstr "Nom d'usuari/ària"
 msgid "plugins.importexport.medra.settings.form.description"
 msgstr "Configureu el mòdul d'exportació de mEDRA :"
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "Si voleu registrar els DOI amb mEDRA, seguiu les instruccions de la <a href="

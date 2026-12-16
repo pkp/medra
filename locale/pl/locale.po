@@ -21,6 +21,7 @@ msgstr "Wtyczka eksportu/rejestracji mEDRA"
 msgid "plugins.importexport.medra.description"
 msgstr "Eksportuj metadane numeru, artykułu lub pliku w formacie Onix dla DOI (O4DOI) w agencji rejestrującej DOI: mEDRA."
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "\n"

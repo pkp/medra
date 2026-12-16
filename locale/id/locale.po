@@ -19,6 +19,7 @@ msgstr ""
 msgid "plugins.importexport.medra.displayName"
 msgstr "Plugin Ekspor/Registrasi mEDRA"
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "\n"

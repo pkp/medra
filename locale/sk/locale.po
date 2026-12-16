@@ -105,6 +105,7 @@ msgstr ""
 msgid "plugins.importexport.medra.settings.form.description"
 msgstr "Konfigurujte, prosím, exportný plugin mEDRA:"
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "\n"

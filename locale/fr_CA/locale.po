@@ -25,6 +25,7 @@ msgstr ""
 "le format DOI (O4DOI) et enregistre les DOIs avec l'agence d'enregistrement "
 "mEDRA."
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "\n"

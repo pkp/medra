@@ -104,6 +104,7 @@ msgstr ""
 "{$scriptName} {$pluginName} register [journal_path] {issues|articles|galleys}"
 " objectId1 [objectId2] ...\n"
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "Se pretender registar DOIs com o mEDRA, siga as instruções na <a href=\"https"

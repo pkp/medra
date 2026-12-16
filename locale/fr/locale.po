@@ -107,6 +107,7 @@ msgstr "Nom d'utilisateur ou utilisatrice"
 msgid "plugins.importexport.medra.settings.form.description"
 msgstr "Veuillez configurer le module d'exportation mEDRA :"
 
+#, fuzzy
 msgid "plugins.importexport.medra.intro"
 msgstr ""
 "Si vous souhaitez enregistrer des DOIs avec mEDRA, veuillez suivre les "
