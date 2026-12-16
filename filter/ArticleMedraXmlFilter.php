@@ -525,7 +525,6 @@ class ArticleMedraXmlFilter extends O4DOIXmlFilter
                     $institutionIdentifierNode->setAttribute('type', 'ror');
                     $affiliationNode->appendChild($institutionIdentifierNode);
                 }
-                // To avoid creating node of ProfessionalAffiliation if there is no affiliation or no ROR
                 if (!empty($affiliationName) || $affiliation->getRor()) {
                     $contributorNode->appendChild($affiliationNode);
                 }
