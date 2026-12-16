@@ -194,7 +194,7 @@ class ArticleMedraXmlFilter extends O4DOIXmlFilter
                         $hasTextMiningCandidate = true;
                     }
                 }
-            } elseif ($galley->getData('urlRemote')) {
+            } elseif ($galleyForCollection->getData('urlRemote')) {
                 $remoteGalleys[] = $galleyForCollection;
             }
         }
@@ -245,7 +245,7 @@ class ArticleMedraXmlFilter extends O4DOIXmlFilter
                 $accessIndicatorsNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'FreeToRead'));
             }
             if (!empty($rightsURL)) {
-                $accessIndicatorsNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'License', $rightsURL));
+                $accessIndicatorsNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'License', htmlspecialchars($rightsURL, ENT_COMPAT, 'UTF-8')));
             }
             $articleNode->appendChild($accessIndicatorsNode);
         }
