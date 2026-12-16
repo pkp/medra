@@ -18,6 +18,7 @@ namespace APP\plugins\generic\medra\classes;
 use APP\core\Application;
 use DOMDocument;
 use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\TransferException;
 use PKP\xml\XMLNode;
 
 class MedraWebservice
@@ -127,10 +128,10 @@ class MedraWebservice
                 ],
                 'body' => $request,
             ]);
-        } catch (RequestException $e) {
+        } catch (TransferException $e) {
             $result = $e->getMessage();
-            if ($e->hasResponse()) {
-                $exceptionResponseContent = $e->getResponse()->getBody()->getContents();
+            $exceptionResponseContent = $e instanceof RequestException ? $e->getResponse()?->getBody()->getContents() : null;
+            if (!empty($exceptionResponseContent)) {
                 $result = $exceptionResponseContent;
                 $document->loadXml($exceptionResponseContent);
                 $faultstring = $document->getElementsByTagName('faultstring');
@@ -149,6 +150,8 @@ class MedraWebservice
                 $parts = explode("\r\n\r\n", $responseContent);
                 $result = array_pop($parts);
                 $result = preg_replace('/>[^>]*$/u', '>', $result);
+            } elseif (empty($responseContent)) {
+                $result = 'OJS-mEDRA: Empty response.';
             } else {
                 $document->loadXml($responseContent);
                 $returnCode = $document->getElementsByTagName('returnCode');
