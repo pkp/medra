@@ -103,7 +103,7 @@ class ArticleMedraXmlFilter extends O4DOIXmlFilter
         $plugin = $deployment->getPlugin();
         $request = Application::get()->getRequest();
 
-        if (is_a($pubObject, 'Submission')) {
+        if ($pubObject instanceof Submission) {
             $galley = null;
             /** @var Submission $article */
             $article = $pubObject;
