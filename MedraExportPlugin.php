@@ -181,6 +181,12 @@ class MedraExportPlugin extends DOIPubIdExportPlugin
             // Get the XML
             $exportErrors = [];
             $exportXml = $this->exportXML([$object], $filter, $context, $noValidation, $exportErrors);
+            if ($messages = $this->getSchemaValidityErrorMessages($exportErrors)) {
+                $failedMsg = __('plugins.generic.medra.export.error.validation') . PHP_EOL . implode(PHP_EOL, $messages);
+                $this->updateDepositStatus($object, Doi::STATUS_ERROR, $failedMsg);
+                $resultErrors[] = [['plugins.generic.medra.export.error.validation']];
+                continue;
+            }
             // Write the XML to a file.
             // export file name example: medra-20160723-160036-articles-1-1.xml
             $objectFileNamePart = $this->getObjectFileNamePart($object);
