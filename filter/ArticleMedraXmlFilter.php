@@ -24,6 +24,7 @@ use APP\plugins\generic\medra\MedraExportDeployment;
 use APP\submission\Submission;
 use DOMDocument;
 use DOMElement;
+use Illuminate\Support\LazyCollection;
 use PKP\context\Context;
 use PKP\core\PKPString;
 use PKP\db\DAORegistry;
@@ -102,7 +103,7 @@ class ArticleMedraXmlFilter extends O4DOIXmlFilter
         $plugin = $deployment->getPlugin();
         $request = Application::get()->getRequest();
 
-        if (is_a($pubObject, 'Submission')) {
+        if ($pubObject instanceof Submission) {
             $galley = null;
             /** @var Submission $article */
             $article = $pubObject;
@@ -458,7 +459,7 @@ class ArticleMedraXmlFilter extends O4DOIXmlFilter
         }
         // Add citation list (unstructured)
         $parsedCitations = $article->getCurrentPublication()->getData('citations');
-        if (!empty($parsedCitations)) {
+        if ($parsedCitations?->isNotEmpty()) {
             $this->appendCitationListNodes($doc, $contentItemNode, $pubObjectDoi, $parsedCitations);
         }
 
@@ -515,15 +516,18 @@ class ArticleMedraXmlFilter extends O4DOIXmlFilter
         if (count($affiliations) > 0) {
             foreach ($author->getAffiliations() as $affiliation) {
                 $affiliationNode = $doc->createElementNS($deployment->getNamespace(), 'ProfessionalAffiliation');
-                if (!empty($affiliation->getLocalizedName($locale))) {
-                    $affiliationNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'Affiliation', htmlspecialchars($affiliation->getLocalizedName($locale), ENT_COMPAT, 'UTF-8')));
+                $affiliationName = $affiliation->getLocalizedName($locale);
+                if (!empty($affiliationName)) {
+                    $affiliationNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'Affiliation', htmlspecialchars($affiliationName, ENT_COMPAT, 'UTF-8')));
                 }
                 if ($affiliation->getRor()) {
                     $institutionIdentifierNode = $doc->createElementNS($deployment->getNamespace(), 'InstitutionIdentifier', htmlspecialchars($affiliation->getRor(), ENT_COMPAT, 'UTF-8'));
                     $institutionIdentifierNode->setAttribute('type', 'ror');
                     $affiliationNode->appendChild($institutionIdentifierNode);
                 }
-                $contributorNode->appendChild($affiliationNode);
+                if (!empty($affiliationName) || $affiliation->getRor()) {
+                    $contributorNode->appendChild($affiliationNode);
+                }
             }
         }
 
@@ -620,7 +624,7 @@ class ArticleMedraXmlFilter extends O4DOIXmlFilter
     /**
      * Append the CitationList node with unstructured citations to the ContentItem data node.
      */
-    public function appendCitationListNodes(DOMDocument $doc, DOMElement $contentItemNode, string $pubObjectDoi, array $parsedCitations): void
+    public function appendCitationListNodes(DOMDocument $doc, DOMElement $contentItemNode, string $pubObjectDoi, LazyCollection $parsedCitations): void
     {
         /** @var MedraExportDeployment $deployment */
         $deployment = $this->getDeployment();

@@ -486,10 +486,10 @@ abstract class O4DOIXmlFilter extends NativeExportFilter
     public function getObjectLocalePrecedence(Context $context, ?Submission $article, ?Galley $galley): array
     {
         $locales = array();
-        if (is_a($galley, 'Galley') && Locale::isLocaleValid($galley->getLocale())) {
+        if ($galley instanceof Galley && Locale::isLocaleValid($galley->getLocale())) {
             $locales[] = $galley->getLocale();
         }
-        if (is_a($article, 'Submission')) {
+        if ($article instanceof Submission) {
             if (Locale::isLocaleValid($article->getData('locale'))) {
                 $locales[] = $article->getData('locale');
             }
