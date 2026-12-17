@@ -23,6 +23,7 @@ use APP\publication\Publication;
 use APP\submission\Submission;
 use DOMDocument;
 use Exception;
+use LibXMLError;
 use PKP\context\Context;
 use PKP\core\DataObject;
 use PKP\doi\Doi;
@@ -183,7 +184,18 @@ class MedraExportPlugin extends DOIPubIdExportPlugin
             /** @var Submission|Issue $object */
             // Get the XML
             $exportErrors = [];
+            // OJS 3.4.0-13 and older do not clear the errors of previous exports
+            libxml_clear_errors();
             $exportXml = $this->exportXML([$object], $filter, $context, $noValidation, $exportErrors);
+            // Only schema validity errors (libxml XML_SCHEMAV_* codes) mean invalid XML; if the schema could not be loaded, let the agency validate it
+            $validityErrors = array_filter($exportErrors, fn (LibXMLError $error) => $error->code >= 1800 && $error->code < 1900);
+            if (!empty($validityErrors)) {
+                $messages = array_unique(array_map(fn (LibXMLError $error) => trim($error->message), $validityErrors));
+                $failedMsg = __('plugins.generic.medra.export.error.validation') . PHP_EOL . implode(PHP_EOL, $messages);
+                $this->_updateDepositStatus($object, Doi::STATUS_ERROR, $failedMsg);
+                $resultErrors[] = [['plugins.generic.medra.export.error.validation']];
+                continue;
+            }
             // Write the XML to a file.
             // export file name example: medra-20160723-160036-articles-1-1.xml
             $objectFileNamePart = $this->_getObjectFileNamePart($object);
