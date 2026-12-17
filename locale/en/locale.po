@@ -30,6 +30,9 @@ msgstr "The DOI was not deposited, because the mEDRA username or password is mis
 msgid "plugins.generic.medra.deposit.unsuccessful"
 msgstr "Registration was not successful! Please check your configuration and try again."
 
+msgid "plugins.generic.medra.export.error.validation"
+msgstr "The XML is not valid against the mEDRA schema and was not deposited. Validation errors:"
+
 msgid "plugins.importexport.medra.displayName"
 msgstr "mEDRA Export/Registration Plugin"
 
